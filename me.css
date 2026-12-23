@@ -1,0 +1,70 @@
+style =====
+   Pour changer les couleurs du site, modifie seulement les variables de :root */
+:root{
+  --fond:#EAF4F4; --carte:#FFFFFF; --texte:#0B2545; --gris:#5C7285; --trait:#D3E4E6;
+  --mer1:#0B2545; --mer2:#0F6E8C; --mer3:#13B5B1;      /* dégradé principal */
+  --eau:#19A7CE; --corail:#FF6B5B; --soleil:#FFB627;
+  --normal:#1FA97A; --prev:#E8A317; --cmd:#F27A21; --crit:#D93A3A; --def:#8696A3;
+}
+[data-theme="sombre"]{--fond:#08141F; --carte:#0F2233; --texte:#E6F1F4; --gris:#8FA8B6; --trait:#1E3A4F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.6 "Bricolage Grotesque",Arial,sans-serif;transition:background .3s}
+h1,h2,h3{font-weight:800;letter-spacing:-.5px;margin:0}
+section{max-width:1150px;margin:0 auto;padding:56px 24px 8px}
+.sous{color:var(--gris);margin:4px 0 26px}
+
+/* Barre du haut */
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:26px;padding:0 28px;height:64px;background:var(--mer1);color:#fff}
+.logo{font-size:22px;font-weight:800;display:flex;align-items:center;gap:9px}
+.goutte{width:15px;height:20px;background:linear-gradient(var(--mer3),var(--eau));border-radius:50% 50% 50% 50%/65% 65% 35% 35%;transform:rotate(180deg)}
+nav{display:flex;gap:6px;margin-left:12px}
+nav a{color:#fff;opacity:.75;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:600;font-size:15px}
+nav a:hover{opacity:1;background:rgba(255,255,255,.14)}
+.badge{background:var(--corail);border-radius:10px;padding:0 7px;font-size:12px;margin-left:4px}
+.outils{margin-left:auto;display:flex;gap:10px;align-items:center}
+.bouton{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:22px;padding:9px 18px;cursor:pointer;background:var(--mer3);color:#04222B;transition:transform .15s}
+.bouton:hover{transform:translateY(-2px)}
+.bouton.clair{background:rgba(255,255,255,.16);color:#fff}
+.bouton.contour{background:none;border:1.5px solid var(--eau);color:var(--eau)}
+
+/* Bandeau d'accueil */
+.hero{background:linear-gradient(120deg,var(--mer1),var(--mer2) 60%,var(--mer3));color:#fff;padding:54px 24px 90px}
+.hero-in{max-width:1150px;margin:0 auto}
+.hero h1{font-size:clamp(30px,5vw,52px);max-width:16ch;line-height:1.05}
+.hero p{max-width:55ch;opacity:.9;font-size:18px}
+.kpis{max-width:1150px;margin:-56px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.kpi{background:var(--carte);border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgba(11,37,69,.12);border-bottom:5px solid var(--c)}
+.kpi small{color:var(--gris);display:block}.kpi b{font-size:32px;font-weight:800}
+
+/* Cartes des réservoirs */
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.res{background:var(--carte);border-radius:20px;padding:20px;box-shadow:0 6px 20px rgba(11,37,69,.08);border-top:6px solid var(--c);transition:transform .2s}
+.res:hover{transform:translateY(-4px)}
+.res.normal{--c:var(--normal)}.res.prev{--c:var(--prev)}.res.cmd{--c:var(--cmd)}.res.crit{--c:var(--crit)}.res.def{--c:var(--def)}
+.res-top{display:flex;justify-content:space-between;align-items:center}
+.res-top b{font-size:28px}.etat{font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:12px;padding:3px 10px}
+.cuve{height:150px;border-radius:16px;margin:16px 0;background:var(--fond);border:2px solid var(--trait);position:relative;overflow:hidden}
+.eau{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 55%,#0B2545));transition:height 1.2s ease}
+.eau::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;background:var(--c);
+ -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12'><path d='M0 6Q10 0 20 6T40 6V12H0Z'/></svg>") repeat-x 0 0/40px 12px;
+ mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12'><path d='M0 6Q10 0 20 6T40 6V12H0Z'/></svg>") repeat-x 0 0/40px 12px;animation:vague 2.4s linear infinite}
+@keyframes vague{to{-webkit-mask-position:40px 0;mask-position:40px 0}}
+.pourcent{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;font-weight:800;color:var(--texte);mix-blend-mode:normal;text-shadow:0 0 8px var(--carte)}
+.res p{margin:2px 0;color:var(--gris);font-size:14px}.res p strong{color:var(--texte)}
+.res .bouton{width:100%;margin-top:12px}
+
+/* Alertes, tableaux, formulaire */
+.liste{background:var(--carte);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(11,37,69,.08)}
+.ligne{display:grid;grid-template-columns:90px 50px 1fr auto;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--trait)}
+.ligne:last-child{border:0}.ligne.fait{opacity:.5}.ligne time{color:var(--gris);font-size:14px}
+.pastille{width:11px;height:11px;border-radius:50%;display:inline-block;background:var(--c);margin-right:6px}
+.form{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;align-items:end}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--gris);font-weight:600}
+.form select,.form input{font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--trait);background:var(--carte);color:var(--texte)}
+.graph{background:var(--carte);border-radius:18px;padding:20px;overflow-x:auto;box-shadow:0 6px 20px rgba(11,37,69,.08)}
+.avert{margin-top:26px;padding:16px 20px;border-left:5px solid var(--soleil);background:var(--carte);border-radius:0 14px 14px 0;color:var(--gris);font-size:14px}
+footer{text-align:center;color:var(--gris);padding:50px 20px 40px;font-size:14px}
+
+@media(max-width:760px){nav{display:none}header{padding:0 16px}.ligne{grid-template-columns:1fr auto}.ligne time,.ligne .id{grid-column:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
